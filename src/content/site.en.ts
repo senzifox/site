@@ -61,6 +61,16 @@ export const site: Site = {
       label: "projects",
     },
     {
+      type: "date",
+      label: "until new year",
+      date: "01-01",
+      timeZone: profile.timeZone,
+      look: "big",
+      progress: "{year} is {percent} done",
+      hint: "",
+      doneText: "happy new year!! :3",
+    },
+    {
       type: "copy",
       icon: "mail",
       label: "business offers go here, but telegram is better",

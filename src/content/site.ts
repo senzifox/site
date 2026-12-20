@@ -72,6 +72,16 @@ export const site: Site = {
       label: "проектиксы",
     },
     {
+      type: "date",
+      label: "до новой годы осталось",
+      date: "01-01",
+      timeZone: profile.timeZone,
+      look: "big",
+      progress: "{year} пройден на {percent}",
+      hint: "",
+      doneText: "с новым годом!! :3",
+    },
+    {
       type: "copy",
       icon: "mail",
       label: "сюда можно деловые предложения закинуть, но лучше в телеграмм",
