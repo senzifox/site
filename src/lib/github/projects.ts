@@ -48,6 +48,12 @@ export type GithubRelease = {
 export const rawUrl = (repo: string, path: string) =>
   `https://raw.githubusercontent.com/${repo}/HEAD/${path.replace(/^\.?\//, "")}`;
 
+const listedRank = (details: Record<string, ProjectDetails>, slug: string) => {
+  const slugs = Object.keys(details);
+  const index = slugs.indexOf(slug);
+  return index === -1 ? slugs.length : index;
+};
+
 export const toProjects = (
   repos: GithubRepo[],
   topic: string,
@@ -55,7 +61,11 @@ export const toProjects = (
 ): Project[] =>
   repos
     .filter((repo) => !repo.fork && !repo.private && repo.topics?.includes(topic))
-    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
+    .sort(
+      (a, b) =>
+        listedRank(details, a.name.toLowerCase()) - listedRank(details, b.name.toLowerCase()) ||
+        b.pushed_at.localeCompare(a.pushed_at),
+    )
     .map((repo) => {
       const slug = repo.name.toLowerCase();
       const { icon, description = {}, blocks = {}, wiki = {} } = details[slug] ?? {};

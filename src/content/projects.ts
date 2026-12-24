@@ -52,4 +52,6 @@ export const projectDetails: Record<string, ProjectDetails> = {
       ],
     },
   },
+  dualgate: { icon: "src/main/resources/assets/dualgate/icon.png" },
+  chatferry: {},
 };

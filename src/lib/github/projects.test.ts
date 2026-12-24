@@ -38,6 +38,19 @@ describe("toProjects", () => {
     expect(projects.map(({ slug }) => slug)).toEqual(["new", "old"]);
   });
 
+  it("keeps the order of local details and puts unlisted repos last", () => {
+    const projects = toProjects(
+      [
+        repo("unlisted", { pushed_at: "2026-12-01T00:00:00Z" }),
+        repo("second", { pushed_at: "2026-11-01T00:00:00Z" }),
+        repo("First"),
+      ],
+      "fox",
+      { first: {}, second: {} },
+    );
+    expect(projects.map(({ slug }) => slug)).toEqual(["first", "second", "unlisted"]);
+  });
+
   it("hides the marker topic and empty homepages", () => {
     const [project] = toProjects([repo("mod")], "fox");
     expect(project).toMatchObject({
