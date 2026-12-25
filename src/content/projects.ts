@@ -54,10 +54,6 @@ export const projectDetails: Record<string, ProjectDetails> = {
     icon: "/blland-icon.png",
     colors: { accent: "#ff6fae", glow: "194 60 125", deepGlow: "140 34 84" },
     description: {
-      ru: "блядушник факин ленд, 4 сезон. майнкрафт-сервер, где ****, ****** и *****",
-      en: "blyadushnik fuckin land, season 4. a minecraft server where ****, ****** and *****",
-    },
-    preview: {
       ru: "бл*душник ф*кин ленд, 4 сезон. майнкрафт-сервер, где ****, ****** и *****",
       en: "bly*dushnik f*ckin land, season 4. a minecraft server where ****, ****** and *****",
     },

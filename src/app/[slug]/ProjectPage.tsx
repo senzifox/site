@@ -22,7 +22,6 @@ import {
   projectLangChoice,
   projectLangs,
   projectPath,
-  projectPreview,
   projectTopics,
 } from "@/lib/github/projects";
 import { wikiLangs, wikiPath } from "@/lib/github/wiki";
@@ -53,7 +52,7 @@ export const projectMetadata = async (slug: string, lang: Lang): Promise<Metadat
   const project = await loadProject(slug, lang);
   return pageMetadata({
     title: `${project.name} · ${sites[lang].header.name}`,
-    description: projectPreview(project, lang),
+    description: projectDescription(project, lang),
     path: projectPath(project.slug, lang),
     lang,
     languages: Object.fromEntries(

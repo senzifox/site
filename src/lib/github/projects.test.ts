@@ -9,7 +9,6 @@ import {
   projectLangs,
   projectPath,
   projectPathIn,
-  projectPreview,
   projectTopics,
   toProjects,
   toRelease,
@@ -110,14 +109,6 @@ describe("local projects", () => {
     const [land] = toProjects([], "fox", details);
     expect(projectTopics(land, "ru")).toEqual(["игра"]);
     expect(projectTopics(land, "en")).toEqual(["game"]);
-  });
-
-  it("use the preview text for link previews and fall back to the description", () => {
-    const [land] = toProjects([], "fox", {
-      land: { ...details.land, description: { ru: "мир", en: "world" }, preview: { ru: "м*р" } },
-    });
-    expect(projectPreview(land, "ru")).toBe("м*р");
-    expect(projectPreview(land, "en")).toBe("world");
   });
 
   describe("when github is down", () => {

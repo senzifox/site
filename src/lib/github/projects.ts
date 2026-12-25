@@ -14,7 +14,6 @@ export type Project = {
   repo: string | null;
   description: string;
   descriptions: Partial<Record<Lang, string>>;
-  previews: Partial<Record<Lang, string>>;
   topics: string[];
   localTopics: Partial<Record<Lang, string[]>>;
   url: string | null;
@@ -59,29 +58,27 @@ const listedRank = (details: Record<string, ProjectDetails>, slug: string) => {
 };
 
 const toLocalProjects = (details: Record<string, ProjectDetails>): Project[] =>
-  Object.entries(details).flatMap(
-    ([slug, { local, icon, colors, description, preview, blocks, wiki, pack }]) =>
-      local
-        ? [
-            {
-              slug,
-              name: local.name,
-              repo: null,
-              description: description?.[DEFAULT_LANG] ?? "",
-              descriptions: description ?? {},
-              previews: preview ?? {},
-              topics: local.topics[DEFAULT_LANG] ?? [],
-              localTopics: local.topics,
-              url: null,
-              homepage: null,
-              icon: icon ?? null,
-              colors: colors ?? null,
-              blocks: blocks ?? {},
-              wiki: wiki ?? {},
-              pack: pack ?? null,
-            },
-          ]
-        : [],
+  Object.entries(details).flatMap(([slug, { local, icon, colors, description, blocks, wiki, pack }]) =>
+    local
+      ? [
+          {
+            slug,
+            name: local.name,
+            repo: null,
+            description: description?.[DEFAULT_LANG] ?? "",
+            descriptions: description ?? {},
+            topics: local.topics[DEFAULT_LANG] ?? [],
+            localTopics: local.topics,
+            url: null,
+            homepage: null,
+            icon: icon ?? null,
+            colors: colors ?? null,
+            blocks: blocks ?? {},
+            wiki: wiki ?? {},
+            pack: pack ?? null,
+          },
+        ]
+      : [],
   );
 
 const toRepoProjects = (
@@ -98,7 +95,6 @@ const toRepoProjects = (
         icon,
         colors = null,
         description = {},
-        preview = {},
         blocks = {},
         wiki = {},
         pack = null,
@@ -109,7 +105,6 @@ const toRepoProjects = (
         repo: repo.full_name,
         description: repo.description?.trim() ?? "",
         descriptions: description,
-        previews: preview,
         topics: (repo.topics ?? []).filter((name) => name !== topic),
         localTopics: {},
         url: repo.html_url,
@@ -144,9 +139,6 @@ export const projectPathIn = (project: Pick<Project, "slug" | "blocks">, lang: L
 
 export const projectDescription = ({ description, descriptions }: Project, lang: Lang) =>
   descriptions[lang] ?? description;
-
-export const projectPreview = (project: Project, lang: Lang) =>
-  project.previews[lang] ?? projectDescription(project, lang);
 
 export const projectTopics = ({ topics, localTopics }: Project, lang: Lang) => localTopics[lang] ?? topics;
 

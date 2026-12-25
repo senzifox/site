@@ -80,7 +80,6 @@ export type ProjectDetails = {
   colors?: ProjectColors;
   icon?: string;
   description?: Partial<Record<Lang, string>>;
-  preview?: Partial<Record<Lang, string>>;
   blocks?: Partial<Record<Lang, Block[]>>;
   wiki?: Partial<Record<Lang, string>>;
   pack?: Pack;
