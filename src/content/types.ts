@@ -69,6 +69,10 @@ export type Lang = "ru" | "en";
 
 export type LocalProject = { name: string; topics: Partial<Record<Lang, string[]>> };
 
+export type PackPageContent = { description: string; blocks: Block[] };
+
+export type Pack = { file: string; pages: Partial<Record<Lang, PackPageContent>> };
+
 export type ProjectDetails = {
   local?: LocalProject;
   icon?: string;
@@ -76,6 +80,7 @@ export type ProjectDetails = {
   preview?: Partial<Record<Lang, string>>;
   blocks?: Partial<Record<Lang, Block[]>>;
   wiki?: Partial<Record<Lang, string>>;
+  pack?: Pack;
 };
 
 export type Block =

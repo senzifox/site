@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { projectDetails } from "@/content/projects";
+import { packLangs } from "./pack";
 import {
   type GithubRepo,
   getProjectsOrNone,
@@ -131,6 +132,24 @@ describe("local projects", () => {
       const localSlugs = Object.keys(projectDetails).filter((slug) => projectDetails[slug].local);
       expect((await getProjectsOrNone()).map(({ slug }) => slug)).toEqual(localSlugs);
     });
+  });
+});
+
+describe("packs", () => {
+  const pack = { file: "https://fox.dev/land.zip", pages: { ru: { description: "сборка", blocks: [] } } };
+
+  it("belong to local and repo projects", () => {
+    const projects = toProjects([repo("mod")], "fox", {
+      land: { local: { name: "land", topics: {} }, pack },
+      mod: { pack },
+    });
+    expect(projects.map((project) => project.pack)).toEqual([pack, pack]);
+  });
+
+  it("list only the languages they are written in", () => {
+    const [land] = toProjects([], "fox", { land: { local: { name: "land", topics: {} }, pack } });
+    expect(packLangs(land)).toEqual(["ru"]);
+    expect(packLangs({ pack: null })).toEqual([]);
   });
 });
 

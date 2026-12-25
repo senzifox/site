@@ -56,6 +56,14 @@ describe("proxy for translated wikis", () => {
   });
 });
 
+describe("proxy for translated packs", () => {
+  it("sends foreign browsers to the english pack", () => {
+    const foreign = proxy(request("/blland/pack", { "accept-language": "de-DE" }));
+    expect(foreign.headers.get("location")).toBe("https://senzi.dev/blland/pack/en");
+    expect(proxy(request("/blland/pack")).headers.get("location")).toBeNull();
+  });
+});
+
 describe("proxy for the home page", () => {
   it("keeps terminals on the terminal page whatever the language", () => {
     const response = proxy(request("/", { "user-agent": "curl/8.10", "accept-language": "en" }));

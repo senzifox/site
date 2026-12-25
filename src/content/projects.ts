@@ -34,6 +34,20 @@ const bllandChat = {
   href: "https://t.me/blyadushnik_land",
 } as const;
 
+const bllandPackLauncher = {
+  type: "link",
+  icon: "prism",
+  value: "prism launcher",
+  href: "https://prismlauncher.org/download/",
+} as const;
+
+const bllandPackLauncherAlt = {
+  type: "link",
+  icon: "beggar",
+  value: "prism launcher cracked",
+  href: "https://github.com/Diegiwg/PrismLauncher-Cracked/releases/latest",
+} as const;
+
 export const projectDetails: Record<string, ProjectDetails> = {
   blland: {
     local: { name: "blland", topics: {} },
@@ -84,6 +98,78 @@ export const projectDetails: Record<string, ProjectDetails> = {
         },
         { ...bllandChat, label: "chat", note: "synced with the minecraft chat, handy" },
       ],
+    },
+    pack: {
+      file: "https://senzi.dev/blland/pack/blland.zip",
+      pages: {
+        ru: {
+          description: "сборка, где всё уже настроено под blland. моды искать не надо, они внутри",
+          blocks: [
+            {
+              type: "steps",
+              label: "как зайти",
+              isOrdered: true,
+              items: [
+                "поставь prism launcher, если его ещё нет",
+                "скачай сборку и перетащи архив в окно лаунчера. распаковывать не надо",
+                "запусти и подожди, в первый раз скачается около 200 мб модов",
+                "жми «играть на blland» в меню, не пускает или вы из У? там же есть «запасной вход»",
+                "выбери расу, а дальше разберёшься :3",
+              ],
+              note: "без сборки низя, обновляется она сама, когда запускаешь игру",
+            },
+            { ...bllandPackLauncher, label: "лаунчер" },
+            { ...bllandPackLauncherAlt, label: "лаунчер если вы нищий" },
+            {
+              type: "steps",
+              label: "что внутри",
+              items: [
+                "foxyfriends, наш мод. лис можно приручить, и они будут тебе помогать",
+                "голосовой чат, чтобы орать на соседей",
+                "figura, чтобы поставить себе свою модельку",
+                "русский перевод модов, и ачивок тоже",
+                "sodium и ещё куча модов, чтобы меньше лагало",
+                "приближение камеры и iris для шейдеров. сами шейдеры ставь какие хочешь",
+                "новые биомы незера и энда. увидишь, когда откроем",
+              ],
+            },
+          ],
+        },
+        en: {
+          description:
+            "a modpack with everything already set up for blland. no need to hunt for mods, they're inside",
+          blocks: [
+            {
+              type: "steps",
+              label: "how to join",
+              isOrdered: true,
+              items: [
+                "install prism launcher if you don't have it yet",
+                "download the modpack and drag the archive into the launcher window. no need to unpack it",
+                "launch it and wait, the first time it downloads about 200 mb of mods",
+                "press «играть на blland» in the menu, that's the play button. can't get in, or are you from U? there's also «запасной вход», the backup one",
+                "choose a race, you'll figure out the rest :3",
+              ],
+              note: "nope, not without the modpack. it updates itself when you launch the game",
+            },
+            { ...bllandPackLauncher, label: "launcher" },
+            { ...bllandPackLauncherAlt, label: "launcher if you're broke" },
+            {
+              type: "steps",
+              label: "what's inside",
+              items: [
+                "foxyfriends, our own mod. you can tame foxes, and they'll help you out",
+                "voice chat, for yelling at your neighbors",
+                "figura, so you can use your own player model",
+                "russian translation of the mods, advancements too",
+                "sodium and a bunch of other mods to cut down on lag",
+                "zoom, and iris for shaders. use whatever shaders you like",
+                "new nether and end biomes. you'll see them once we open those",
+              ],
+            },
+          ],
+        },
+      },
     },
   },
   foxyfriends: {

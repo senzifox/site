@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { packLangs, packPath } from "@/lib/github/pack";
 import { getProjectsOrNone, projectLangs, projectPath } from "@/lib/github/projects";
 import { wikiLangs, wikiPath } from "@/lib/github/wiki";
 import { homePath, LANGS } from "@/lib/lang";
@@ -22,6 +23,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified,
         changeFrequency: "weekly" as const,
         priority: 0.8,
+      })),
+    ),
+    ...projects.flatMap((project) =>
+      packLangs(project).map((lang) => ({
+        url: new URL(packPath(project.slug, lang), site.meta.url).toString(),
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
       })),
     ),
     ...projects.flatMap((project) =>

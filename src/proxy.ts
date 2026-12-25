@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { projectDetails } from "@/content/projects";
 import type { Lang } from "@/content/types";
+import { packPath } from "@/lib/github/pack";
 import { projectPath } from "@/lib/github/projects";
 import { wikiPath } from "@/lib/github/wiki";
 import { DEFAULT_LANG, homePath, isLang, LANG_COOKIE, LANG_PARAM, LANGS, preferredLang } from "@/lib/lang";
@@ -16,13 +17,20 @@ const withDefault = (langs: Partial<Record<Lang, unknown>>) =>
 
 export const translatedPages: Record<string, TranslatedPage> = Object.fromEntries(
   Object.entries(projectDetails)
-    .flatMap(([slug, { blocks = {}, wiki = {} }]): [string, TranslatedPage][] => [
+    .flatMap(([slug, { blocks = {}, wiki = {}, pack }]): [string, TranslatedPage][] => [
       [`/${slug}`, { langs: withDefault(blocks), pathIn: (lang) => projectPath(slug, lang) }],
       [
         `/${slug}/wiki`,
         {
           langs: wiki[DEFAULT_LANG] ? LANGS.filter((lang) => wiki[lang]) : [],
           pathIn: (lang) => wikiPath(slug, lang),
+        },
+      ],
+      [
+        `/${slug}/pack`,
+        {
+          langs: LANGS.filter((lang) => pack?.pages[lang]),
+          pathIn: (lang) => packPath(slug, lang),
         },
       ],
     ])
@@ -86,5 +94,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/short", "/full", "/about", "/blland", "/foxyfriends", "/foxyfriends/wiki"],
+  matcher: ["/", "/short", "/full", "/about", "/blland", "/blland/pack", "/foxyfriends", "/foxyfriends/wiki"],
 };

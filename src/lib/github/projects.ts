@@ -1,6 +1,6 @@
 import { profile } from "@/content/profile";
 import { projectDetails } from "@/content/projects";
-import type { Block, Lang, ProjectDetails } from "@/content/types";
+import type { Block, Lang, Pack, ProjectDetails } from "@/content/types";
 import { HttpError } from "@/lib/http";
 import { DEFAULT_LANG, LANGS, langChoice, langPath } from "@/lib/lang";
 
@@ -22,6 +22,7 @@ export type Project = {
   icon: string | null;
   blocks: Partial<Record<Lang, Block[]>>;
   wiki: Partial<Record<Lang, string>>;
+  pack: Pack | null;
 };
 
 export type ProjectRelease = { tag: string; page: string; asset: string | null };
@@ -57,7 +58,7 @@ const listedRank = (details: Record<string, ProjectDetails>, slug: string) => {
 };
 
 const toLocalProjects = (details: Record<string, ProjectDetails>): Project[] =>
-  Object.entries(details).flatMap(([slug, { local, icon, description, preview, blocks, wiki }]) =>
+  Object.entries(details).flatMap(([slug, { local, icon, description, preview, blocks, wiki, pack }]) =>
     local
       ? [
           {
@@ -74,6 +75,7 @@ const toLocalProjects = (details: Record<string, ProjectDetails>): Project[] =>
             icon: icon ?? null,
             blocks: blocks ?? {},
             wiki: wiki ?? {},
+            pack: pack ?? null,
           },
         ]
       : [],
@@ -89,7 +91,14 @@ const toRepoProjects = (
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
     .map((repo) => {
       const slug = repo.name.toLowerCase();
-      const { icon, description = {}, preview = {}, blocks = {}, wiki = {} } = details[slug] ?? {};
+      const {
+        icon,
+        description = {},
+        preview = {},
+        blocks = {},
+        wiki = {},
+        pack = null,
+      } = details[slug] ?? {};
       return {
         slug,
         name: repo.name,
@@ -104,6 +113,7 @@ const toRepoProjects = (
         icon: icon ? rawUrl(repo.full_name, icon) : null,
         blocks,
         wiki,
+        pack,
       };
     });
 

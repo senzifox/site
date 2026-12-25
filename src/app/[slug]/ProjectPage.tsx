@@ -14,6 +14,7 @@ import { ProjectIcon } from "@/components/ProjectIcon/ProjectIcon";
 import { site } from "@/content/site";
 import { sites } from "@/content/sites";
 import type { Lang } from "@/content/types";
+import { packLangs, packPath } from "@/lib/github/pack";
 import {
   getProjectPage,
   getProjectsOrNone,
@@ -29,9 +30,9 @@ import { homePath } from "@/lib/lang";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
-const TEXT: Record<Lang, { download: string; wiki: string; website: string }> = {
-  ru: { download: "скачать", wiki: "вики", website: "сайт" },
-  en: { download: "download", wiki: "wiki", website: "website" },
+const TEXT: Record<Lang, { download: string; pack: string; wiki: string; website: string }> = {
+  ru: { download: "скачать", pack: "сборка", wiki: "вики", website: "сайт" },
+  en: { download: "download", pack: "modpack", wiki: "wiki", website: "website" },
 };
 
 export type ProjectProps = { params: Promise<{ slug: string }> };
@@ -104,6 +105,12 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
                 <Icon name="download" size={20} />
                 {text.download} {release.tag}
               </a>
+            )}
+            {packLangs(project).includes(lang) && (
+              <Link className={styles.download} href={packPath(slug, lang)}>
+                <Icon name="download" size={20} />
+                {text.pack}
+              </Link>
             )}
             {wikiLang && (
               <Link className={styles.action} href={wikiPath(slug, wikiLang)} aria-label={text.wiki}>
