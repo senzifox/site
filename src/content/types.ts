@@ -69,12 +69,15 @@ export type Lang = "ru" | "en";
 
 export type LocalProject = { name: string; topics: Partial<Record<Lang, string[]>> };
 
+export type ProjectColors = { accent: string; glow: string; deepGlow: string };
+
 export type PackPageContent = { description: string; blocks: Block[] };
 
 export type Pack = { file: string; pages: Partial<Record<Lang, PackPageContent>> };
 
 export type ProjectDetails = {
   local?: LocalProject;
+  colors?: ProjectColors;
   icon?: string;
   description?: Partial<Record<Lang, string>>;
   preview?: Partial<Record<Lang, string>>;

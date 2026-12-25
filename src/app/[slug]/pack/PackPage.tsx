@@ -14,6 +14,7 @@ import type { Lang } from "@/content/types";
 import { packLangChoice, packLangs, packPath } from "@/lib/github/pack";
 import { findProject, getProjectsOrNone, projectPathIn } from "@/lib/github/projects";
 import { pageMetadata } from "@/lib/metadata";
+import { ProjectTint } from "../ProjectTint";
 import styles from "../page.module.css";
 
 const TEXT: Record<Lang, { title: (name: string) => string; download: string }> = {
@@ -53,7 +54,7 @@ export async function PackPage({ slug, lang }: { slug: string; lang: Lang }) {
   const langLinks = Object.fromEntries(packLangs(project).map((each) => [each, packLangChoice(slug, each)]));
 
   return (
-    <>
+    <ProjectTint colors={project.colors}>
       <Background />
       <main className={styles.main} lang={lang}>
         <div className={styles.bar}>
@@ -78,6 +79,6 @@ export async function PackPage({ slug, lang }: { slug: string; lang: Lang }) {
         <Blocks blocks={page.blocks} lang={lang} />
         {footer && <Footer {...footer} lang={lang} />}
       </main>
-    </>
+    </ProjectTint>
   );
 }

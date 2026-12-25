@@ -135,6 +135,19 @@ describe("local projects", () => {
   });
 });
 
+describe("project colors", () => {
+  const colors = { accent: "#fff", glow: "1 2 3", deepGlow: "4 5 6" };
+
+  it("belong to local and repo projects and are empty by default", () => {
+    const projects = toProjects([repo("mod"), repo("plain")], "fox", {
+      land: { local: { name: "land", topics: {} }, colors },
+      mod: { colors },
+      plain: {},
+    });
+    expect(projects.map((project) => project.colors)).toEqual([colors, colors, null]);
+  });
+});
+
 describe("packs", () => {
   const pack = { file: "https://fox.dev/land.zip", pages: { ru: { description: "сборка", blocks: [] } } };
 

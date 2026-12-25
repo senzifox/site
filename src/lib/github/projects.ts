@@ -1,6 +1,6 @@
 import { profile } from "@/content/profile";
 import { projectDetails } from "@/content/projects";
-import type { Block, Lang, Pack, ProjectDetails } from "@/content/types";
+import type { Block, Lang, Pack, ProjectColors, ProjectDetails } from "@/content/types";
 import { HttpError } from "@/lib/http";
 import { DEFAULT_LANG, LANGS, langChoice, langPath } from "@/lib/lang";
 
@@ -20,6 +20,7 @@ export type Project = {
   url: string | null;
   homepage: string | null;
   icon: string | null;
+  colors: ProjectColors | null;
   blocks: Partial<Record<Lang, Block[]>>;
   wiki: Partial<Record<Lang, string>>;
   pack: Pack | null;
@@ -58,27 +59,29 @@ const listedRank = (details: Record<string, ProjectDetails>, slug: string) => {
 };
 
 const toLocalProjects = (details: Record<string, ProjectDetails>): Project[] =>
-  Object.entries(details).flatMap(([slug, { local, icon, description, preview, blocks, wiki, pack }]) =>
-    local
-      ? [
-          {
-            slug,
-            name: local.name,
-            repo: null,
-            description: description?.[DEFAULT_LANG] ?? "",
-            descriptions: description ?? {},
-            previews: preview ?? {},
-            topics: local.topics[DEFAULT_LANG] ?? [],
-            localTopics: local.topics,
-            url: null,
-            homepage: null,
-            icon: icon ?? null,
-            blocks: blocks ?? {},
-            wiki: wiki ?? {},
-            pack: pack ?? null,
-          },
-        ]
-      : [],
+  Object.entries(details).flatMap(
+    ([slug, { local, icon, colors, description, preview, blocks, wiki, pack }]) =>
+      local
+        ? [
+            {
+              slug,
+              name: local.name,
+              repo: null,
+              description: description?.[DEFAULT_LANG] ?? "",
+              descriptions: description ?? {},
+              previews: preview ?? {},
+              topics: local.topics[DEFAULT_LANG] ?? [],
+              localTopics: local.topics,
+              url: null,
+              homepage: null,
+              icon: icon ?? null,
+              colors: colors ?? null,
+              blocks: blocks ?? {},
+              wiki: wiki ?? {},
+              pack: pack ?? null,
+            },
+          ]
+        : [],
   );
 
 const toRepoProjects = (
@@ -93,6 +96,7 @@ const toRepoProjects = (
       const slug = repo.name.toLowerCase();
       const {
         icon,
+        colors = null,
         description = {},
         preview = {},
         blocks = {},
@@ -111,6 +115,7 @@ const toRepoProjects = (
         url: repo.html_url,
         homepage: repo.homepage?.trim() || null,
         icon: icon ? rawUrl(repo.full_name, icon) : null,
+        colors,
         blocks,
         wiki,
         pack,

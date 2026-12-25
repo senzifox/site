@@ -28,6 +28,7 @@ import {
 import { wikiLangs, wikiPath } from "@/lib/github/wiki";
 import { homePath } from "@/lib/lang";
 import { pageMetadata } from "@/lib/metadata";
+import { ProjectTint } from "./ProjectTint";
 import styles from "./page.module.css";
 
 const TEXT: Record<Lang, { download: string; pack: string; wiki: string; website: string }> = {
@@ -71,7 +72,7 @@ const isExternal = (url: string) => {
 
 export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) {
   const project = await loadProject(slug, lang);
-  const { name, url, homepage, icon, blocks, release } = project;
+  const { name, url, homepage, icon, colors, blocks, release } = project;
   const description = projectDescription(project, lang);
   const topics = projectTopics(project, lang);
   const { footer } = sites[lang];
@@ -83,7 +84,7 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
   );
 
   return (
-    <>
+    <ProjectTint colors={colors}>
       <Background />
       <main className={styles.main} lang={lang}>
         <div className={styles.bar}>
@@ -144,6 +145,6 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
         <Blocks blocks={blocks[lang] ?? []} lang={lang} />
         {footer && <Footer {...footer} lang={lang} />}
       </main>
-    </>
+    </ProjectTint>
   );
 }

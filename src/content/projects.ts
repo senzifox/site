@@ -51,6 +51,7 @@ const bllandPackLauncherAlt = {
 export const projectDetails: Record<string, ProjectDetails> = {
   blland: {
     local: { name: "blland", topics: {} },
+    colors: { accent: "#ff6fae", glow: "194 60 125", deepGlow: "140 34 84" },
     description: {
       ru: "блядушник факин ленд, 4 сезон. майнкрафт-сервер, где ****, ****** и *****",
       en: "blyadushnik fuckin land, season 4. a minecraft server where ****, ****** and *****",
