@@ -2,11 +2,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { IconifyJSON } from "@iconify/types";
-import { getIconData, iconToSVG } from "@iconify/utils";
+import { convertParsedSVG, getIconData, iconToSVG, parseSVGContent } from "@iconify/utils";
 import { type IconSource, iconSources, setScale } from "../src/content/icons.ts";
 
 const require = createRequire(import.meta.url);
 const out = join(import.meta.dirname, "../src/components/Icon/icons.ts");
+const localIcons = join(import.meta.dirname, "../assets/icons");
+
+const LOCAL_PREFIX = "local";
 
 const sets = new Map<string, IconifyJSON>();
 
@@ -17,6 +20,12 @@ const loadSet = async (prefix: string) => {
   const set = JSON.parse(await readFile(file, "utf8")) as IconifyJSON;
   sets.set(prefix, set);
   return set;
+};
+
+const loadIcon = async (prefix: string, iconName: string) => {
+  if (prefix !== LOCAL_PREFIX) return getIconData(await loadSet(prefix), iconName);
+  const parsed = parseSVGContent(await readFile(join(localIcons, `${iconName}.svg`), "utf8"));
+  return parsed && convertParsedSVG(parsed);
 };
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -30,15 +39,17 @@ const scaledViewBox = (viewBox: string, scale: number) => {
 
 const monochrome = (body: string) =>
   body
+    .replace(/<(title|metadata)>[\s\S]*?<\/\1>/g, "")
     .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"')
     .replace(/\sstyle="[^"]*"/g, "")
     .replace(/\s+/g, " ")
+    .replace(/> </g, "><")
     .trim();
 
 const build = async (name: string, source: IconSource) => {
   const { icon, scale } = typeof source === "string" ? { icon: source, scale: undefined } : source;
   const [prefix, iconName] = icon.split(":");
-  const data = getIconData(await loadSet(prefix), iconName);
+  const data = await loadIcon(prefix, iconName);
   if (!data) throw new Error(`${name}: icon ${icon} not found`);
   const { attributes, body } = iconToSVG(data);
   return {

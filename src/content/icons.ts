@@ -21,8 +21,11 @@ export const iconSources = {
   curseforge: "simple-icons:curseforge",
   modrinth: "simple-icons:modrinth",
   server: "material-symbols:dns-rounded",
+  prism: "local:prism",
+  beggar: { icon: "local:beggar", scale: 1 },
 } satisfies Record<string, IconSource>;
 
 export const setScale: Record<string, number> = {
   "simple-icons": 0.82,
+  local: 0.9,
 };

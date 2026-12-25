@@ -82,4 +82,6 @@ a push to main runs checks, builds the image on github runners, pushes it to ghc
 
 ## license
 
-the code is under the [mit license](LICENSE), the content is not: information in `src/content`, photos and images in `assets` and `public` (except the background art, is linked from the footer), and the generated avatar, silhouette, favicons and ascii arts are © senzifox, all rights reserved.
+the code is under the [mit license](LICENSE), the content is not: information in `src/content`, photos and images in `assets` and `public` (except the background art, is linked from the footer, and the prism launcher logo), and the generated avatar, silhouette, favicons and ascii arts are © senzifox, all rights reserved.
+
+`assets/icons/prism.svg` is a monochrome version of the [prism launcher](https://github.com/PrismLauncher/PrismLauncher) logo by AutiOne, Boba, ely, Fulmine, gon sawa, Pankakes, tobimori and Zeke, under [cc by-sa 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
