@@ -1,0 +1,21 @@
+.items {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.items,
+.note {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.items li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.note {
+  color: var(--text-muted);
+}

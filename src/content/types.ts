@@ -28,6 +28,14 @@ export type LinkBlock = { type: "link"; icon: IconName; label: string; value: st
 
 export type ListBlock = { type: "list"; label?: string; items: string[] };
 
+export type StepsBlock = {
+  type: "steps";
+  label?: string;
+  items: string[];
+  isOrdered?: boolean;
+  note?: string;
+};
+
 export type CodeBlock = { type: "code"; label?: string; lines: string[] };
 
 export type StatusState = "online" | "busy" | "offline";
@@ -66,6 +74,7 @@ export type Block =
   | CopyBlock
   | LinkBlock
   | ListBlock
+  | StepsBlock
   | CodeBlock
   | StatusBlock
   | ClockBlock

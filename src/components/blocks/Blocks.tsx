@@ -8,6 +8,7 @@ import { ProjectsBlock } from "./ProjectsBlock/ProjectsBlock";
 import { SpotifyBlock } from "./SpotifyBlock/SpotifyBlock";
 import { StatusBlock } from "./StatusBlock/StatusBlock";
 import { SteamBlock } from "./SteamBlock/SteamBlock";
+import { StepsBlock } from "./StepsBlock/StepsBlock";
 import { TextBlock } from "./TextBlock/TextBlock";
 import { CopyBlock, LinkBlock } from "./ValueBlock/ValueBlock";
 
@@ -25,6 +26,8 @@ function renderBlock(block: Block, lang: Lang) {
       return <LinkBlock {...block} />;
     case "list":
       return <ListBlock {...block} />;
+    case "steps":
+      return <StepsBlock {...block} />;
     case "code":
       return <CodeBlock {...block} />;
     case "status":
