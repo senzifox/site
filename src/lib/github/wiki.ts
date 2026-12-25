@@ -29,7 +29,7 @@ export const createSlugger = () => {
   };
 };
 
-export type WikiSource = Pick<Project, "slug" | "repo" | "wiki"> & { file: string };
+export type WikiSource = Pick<Project, "slug" | "wiki"> & { repo: string; file: string };
 
 const ABSOLUTE = /^([a-z][a-z\d+.-]*:|\/\/)/i;
 const REPO_ORIGIN = "https://repo.invalid";
@@ -84,12 +84,13 @@ export const rehypeWikiSections = () => (tree: HastNode) => {
   tree.children = sections.filter((nodes) => nodes.some(({ type }) => type === "element")).map(section);
 };
 
-export type WikiPage = { project: Project; lang: Lang; file: string; markdown: string };
+export type WikiPage = { project: Project & { repo: string }; lang: Lang; file: string; markdown: string };
 
 export const getWikiPage = async (slug: string, lang: Lang): Promise<WikiPage | null> => {
   const project = await findProject(slug);
   const file = project?.wiki[lang];
-  if (!project || !file) return null;
-  const markdown = await getRawText(project.repo, file);
-  return markdown === null ? null : { project, lang, file, markdown };
+  if (!project?.repo || !file) return null;
+  const { repo } = project;
+  const markdown = await getRawText(repo, file);
+  return markdown === null ? null : { project: { ...project, repo }, lang, file, markdown };
 };

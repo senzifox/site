@@ -86,5 +86,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/short", "/full", "/about", "/foxyfriends", "/foxyfriends/wiki"],
+  matcher: ["/", "/short", "/full", "/about", "/blland", "/foxyfriends", "/foxyfriends/wiki"],
 };

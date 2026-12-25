@@ -57,6 +57,10 @@
   gap: 8px;
 }
 
+.actions:empty {
+  display: none;
+}
+
 .download,
 .action {
   display: flex;

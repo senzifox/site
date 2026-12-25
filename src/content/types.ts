@@ -24,7 +24,14 @@ export type TextBlock = { type: "text"; title?: string; text?: string };
 
 export type CopyBlock = { type: "copy"; icon: IconName; label: string; value: string };
 
-export type LinkBlock = { type: "link"; icon: IconName; label: string; value: string; href: string };
+export type LinkBlock = {
+  type: "link";
+  icon: IconName;
+  label: string;
+  value: string;
+  href: string;
+  note?: string;
+};
 
 export type ListBlock = { type: "list"; label?: string; items: string[] };
 
@@ -60,9 +67,13 @@ export type ProjectsBlock = { type: "projects"; label?: string };
 
 export type Lang = "ru" | "en";
 
+export type LocalProject = { name: string; topics: Partial<Record<Lang, string[]>> };
+
 export type ProjectDetails = {
+  local?: LocalProject;
   icon?: string;
   description?: Partial<Record<Lang, string>>;
+  preview?: Partial<Record<Lang, string>>;
   blocks?: Partial<Record<Lang, Block[]>>;
   wiki?: Partial<Record<Lang, string>>;
 };

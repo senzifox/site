@@ -7,15 +7,16 @@ import type { CopyBlock as CopyProps, LinkBlock as LinkProps } from "@/content/t
 import { CopyButton } from "./CopyButton";
 import styles from "./ValueBlock.module.css";
 
-type Props = { icon: IconName; label: string; value: string; action: ReactNode };
+type Props = { icon: IconName; label: string; value: string; note?: string; action: ReactNode };
 
-function ValueCard({ icon, label, value, action }: Props) {
+function ValueCard({ icon, label, value, note, action }: Props) {
   return (
     <Card className={styles.card}>
       <Badge icon={icon} />
       <div className={styles.body}>
         <span className={styles.label}>{label}</span>
         <span className={styles.value}>{value}</span>
+        {note && <span className={styles.note}>{note}</span>}
       </div>
       {action}
     </Card>
@@ -33,12 +34,13 @@ export function CopyBlock({ icon, label, value }: CopyProps) {
   );
 }
 
-export function LinkBlock({ icon, label, value, href }: LinkProps) {
+export function LinkBlock({ icon, label, value, href, note }: LinkProps) {
   return (
     <ValueCard
       icon={icon}
       label={label}
       value={value}
+      note={note}
       action={
         <a
           className={styles.action}

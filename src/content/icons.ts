@@ -20,6 +20,7 @@ export const iconSources = {
   wiki: "material-symbols:menu-book-rounded",
   curseforge: "simple-icons:curseforge",
   modrinth: "simple-icons:modrinth",
+  server: "material-symbols:dns-rounded",
 } satisfies Record<string, IconSource>;
 
 export const setScale: Record<string, number> = {

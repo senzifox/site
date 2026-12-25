@@ -1,11 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { projectDetails } from "@/content/projects";
 import {
   type GithubRepo,
+  getProjectsOrNone,
   projectDescription,
   projectLangChoice,
   projectLangs,
   projectPath,
   projectPathIn,
+  projectPreview,
+  projectTopics,
   toProjects,
   toRelease,
 } from "./projects";
@@ -72,6 +76,60 @@ describe("toProjects", () => {
       icon: "https://raw.githubusercontent.com/fox/Mod/HEAD/assets/icon.png",
       blocks,
       wiki,
+    });
+  });
+});
+
+describe("local projects", () => {
+  const details = {
+    first: {},
+    land: { local: { name: "land", topics: { ru: ["игра"], en: ["game"] } }, description: { ru: "мир" } },
+    second: {},
+  };
+
+  it("stand among repos in the order of local details", () => {
+    const projects = toProjects([repo("second"), repo("first"), repo("unlisted")], "fox", details);
+    expect(projects.map(({ slug }) => slug)).toEqual(["first", "land", "second", "unlisted"]);
+  });
+
+  it("have no repo", () => {
+    const [land] = toProjects([], "fox", details);
+    expect(land).toMatchObject({
+      slug: "land",
+      name: "land",
+      topics: ["игра"],
+      description: "мир",
+      repo: null,
+      url: null,
+      icon: null,
+    });
+  });
+
+  it("translate their topics", () => {
+    const [land] = toProjects([], "fox", details);
+    expect(projectTopics(land, "ru")).toEqual(["игра"]);
+    expect(projectTopics(land, "en")).toEqual(["game"]);
+  });
+
+  it("use the preview text for link previews and fall back to the description", () => {
+    const [land] = toProjects([], "fox", {
+      land: { ...details.land, description: { ru: "мир", en: "world" }, preview: { ru: "м*р" } },
+    });
+    expect(projectPreview(land, "ru")).toBe("м*р");
+    expect(projectPreview(land, "en")).toBe("world");
+  });
+
+  describe("when github is down", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    });
+
+    it("stay listed", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const localSlugs = Object.keys(projectDetails).filter((slug) => projectDetails[slug].local);
+      expect((await getProjectsOrNone()).map(({ slug }) => slug)).toEqual(localSlugs);
     });
   });
 });

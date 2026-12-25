@@ -33,6 +33,13 @@
   text-overflow: ellipsis;
 }
 
+.note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
 .action {
   width: 44px;
   height: 44px;

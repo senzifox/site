@@ -21,6 +21,8 @@ import {
   projectLangChoice,
   projectLangs,
   projectPath,
+  projectPreview,
+  projectTopics,
 } from "@/lib/github/projects";
 import { wikiLangs, wikiPath } from "@/lib/github/wiki";
 import { homePath } from "@/lib/lang";
@@ -49,7 +51,7 @@ export const projectMetadata = async (slug: string, lang: Lang): Promise<Metadat
   const project = await loadProject(slug, lang);
   return pageMetadata({
     title: `${project.name} · ${sites[lang].header.name}`,
-    description: projectDescription(project, lang),
+    description: projectPreview(project, lang),
     path: projectPath(project.slug, lang),
     lang,
     languages: Object.fromEntries(
@@ -68,8 +70,9 @@ const isExternal = (url: string) => {
 
 export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) {
   const project = await loadProject(slug, lang);
-  const { name, topics, url, homepage, icon, blocks, release } = project;
+  const { name, url, homepage, icon, blocks, release } = project;
   const description = projectDescription(project, lang);
+  const topics = projectTopics(project, lang);
   const { footer } = sites[lang];
   const text = TEXT[lang];
   const wikis = wikiLangs(project);
@@ -107,15 +110,17 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
                 <Icon name="wiki" size={20} />
               </Link>
             )}
-            <a
-              className={styles.action}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="github"
-            >
-              <Icon name="github" size={20} />
-            </a>
+            {url && (
+              <a
+                className={styles.action}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="github"
+              >
+                <Icon name="github" size={20} />
+              </a>
+            )}
             {homepage && isExternal(homepage) && (
               <a
                 className={styles.action}

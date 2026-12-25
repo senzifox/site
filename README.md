@@ -23,7 +23,7 @@ docker, github actions, ghcr, nginx
 ```
 deploy/           dockerfile, compose, deploy script, nginx configs, goaccess and goatcounter stats
 scripts/          generators for the avatar, background, icons, footer tail and ascii fox
-src/app/[slug]/   project pages built from github repos, download redirects
+src/app/[slug]/   project pages built from github repos and local entries, download redirects
 src/app/api/      spotify, steam and health endpoints, dev-only tuning and presets routes
 src/app/terminal/ plain-text pages for curl, wget and friends
 src/components/   ui and content blocks, the dev menu

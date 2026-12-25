@@ -11,11 +11,13 @@ const TIMEOUT_MS = 5_000;
 export type Project = {
   slug: string;
   name: string;
-  repo: string;
+  repo: string | null;
   description: string;
   descriptions: Partial<Record<Lang, string>>;
+  previews: Partial<Record<Lang, string>>;
   topics: string[];
-  url: string;
+  localTopics: Partial<Record<Lang, string[]>>;
+  url: string | null;
   homepage: string | null;
   icon: string | null;
   blocks: Partial<Record<Lang, Block[]>>;
@@ -54,28 +56,49 @@ const listedRank = (details: Record<string, ProjectDetails>, slug: string) => {
   return index === -1 ? slugs.length : index;
 };
 
-export const toProjects = (
+const toLocalProjects = (details: Record<string, ProjectDetails>): Project[] =>
+  Object.entries(details).flatMap(([slug, { local, icon, description, preview, blocks, wiki }]) =>
+    local
+      ? [
+          {
+            slug,
+            name: local.name,
+            repo: null,
+            description: description?.[DEFAULT_LANG] ?? "",
+            descriptions: description ?? {},
+            previews: preview ?? {},
+            topics: local.topics[DEFAULT_LANG] ?? [],
+            localTopics: local.topics,
+            url: null,
+            homepage: null,
+            icon: icon ?? null,
+            blocks: blocks ?? {},
+            wiki: wiki ?? {},
+          },
+        ]
+      : [],
+  );
+
+const toRepoProjects = (
   repos: GithubRepo[],
   topic: string,
-  details: Record<string, ProjectDetails> = {},
+  details: Record<string, ProjectDetails>,
 ): Project[] =>
   repos
     .filter((repo) => !repo.fork && !repo.private && repo.topics?.includes(topic))
-    .sort(
-      (a, b) =>
-        listedRank(details, a.name.toLowerCase()) - listedRank(details, b.name.toLowerCase()) ||
-        b.pushed_at.localeCompare(a.pushed_at),
-    )
+    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
     .map((repo) => {
       const slug = repo.name.toLowerCase();
-      const { icon, description = {}, blocks = {}, wiki = {} } = details[slug] ?? {};
+      const { icon, description = {}, preview = {}, blocks = {}, wiki = {} } = details[slug] ?? {};
       return {
         slug,
         name: repo.name,
         repo: repo.full_name,
         description: repo.description?.trim() ?? "",
         descriptions: description,
+        previews: preview,
         topics: (repo.topics ?? []).filter((name) => name !== topic),
+        localTopics: {},
         url: repo.html_url,
         homepage: repo.homepage?.trim() || null,
         icon: icon ? rawUrl(repo.full_name, icon) : null,
@@ -83,6 +106,15 @@ export const toProjects = (
         wiki,
       };
     });
+
+export const toProjects = (
+  repos: GithubRepo[],
+  topic: string,
+  details: Record<string, ProjectDetails> = {},
+): Project[] =>
+  [...toRepoProjects(repos, topic, details), ...toLocalProjects(details)].sort(
+    (a, b) => listedRank(details, a.slug) - listedRank(details, b.slug),
+  );
 
 export const projectPath = (slug: string, lang: Lang) => langPath(`/${slug}`, lang);
 
@@ -97,6 +129,11 @@ export const projectPathIn = (project: Pick<Project, "slug" | "blocks">, lang: L
 
 export const projectDescription = ({ description, descriptions }: Project, lang: Lang) =>
   descriptions[lang] ?? description;
+
+export const projectPreview = (project: Project, lang: Lang) =>
+  project.previews[lang] ?? projectDescription(project, lang);
+
+export const projectTopics = ({ topics, localTopics }: Project, lang: Lang) => localTopics[lang] ?? topics;
 
 export const toRelease = (release: GithubRelease): ProjectRelease => {
   const asset = release.assets.find(({ name }) => !/sources|javadoc|-dev\b/i.test(name)) ?? release.assets[0];
@@ -147,12 +184,14 @@ export const getProjectsOrNone = async () => {
     return await getProjects();
   } catch (error) {
     console.error(error);
-    return [];
+    return toLocalProjects(projectDetails);
   }
 };
 
-export const findProject = async (slug: string) =>
-  (await getProjects()).find((project) => project.slug === slug);
+export const findProject = async (slug: string) => {
+  const isAsked = (project: Project) => project.slug === slug;
+  return toLocalProjects(projectDetails).find(isAsked) ?? (await getProjects()).find(isAsked);
+};
 
 export const getRelease = async (repo: string) => {
   const response = await githubFetch(
@@ -165,5 +204,5 @@ export const getRelease = async (repo: string) => {
 export const getProjectPage = async (slug: string): Promise<ProjectPage | null> => {
   const project = await findProject(slug);
   if (!project) return null;
-  return { ...project, release: await getRelease(project.repo) };
+  return { ...project, release: project.repo ? await getRelease(project.repo) : null };
 };

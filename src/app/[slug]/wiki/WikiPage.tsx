@@ -8,7 +8,7 @@ import { LangSwitch } from "@/components/LangSwitch/LangSwitch";
 import { Wiki } from "@/components/Wiki/Wiki";
 import { sites } from "@/content/sites";
 import type { Lang } from "@/content/types";
-import { getProjectsOrNone, projectDescription, projectPathIn } from "@/lib/github/projects";
+import { getProjectsOrNone, projectPathIn, projectPreview } from "@/lib/github/projects";
 import { getWikiPage, wikiLangChoice, wikiLangs, wikiPath } from "@/lib/github/wiki";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "../page.module.css";
@@ -30,7 +30,7 @@ export const wikiMetadata = async (slug: string, lang: Lang): Promise<Metadata> 
   const { project } = await loadWiki(slug, lang);
   return pageMetadata({
     title: `${project.name} ${TITLE[lang]} · ${sites[lang].header.name}`,
-    description: projectDescription(project, lang),
+    description: projectPreview(project, lang),
     path: wikiPath(slug, lang),
     lang,
     languages: Object.fromEntries(wikiLangs(project).map((each) => [each, wikiPath(slug, each)])),
